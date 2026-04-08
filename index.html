@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEI Campus Navigation</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- (YOUR ORIGINAL CODE — UNCHANGED) -->
+
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgJt29056NuGP5zyUHWU2Kx8_7UI7eD0GwzA&s"
+                alt="DEI Logo" width="60">
+
+            <h2 id="formTitle">User Login</h2>
+
+            <div id="roleSelector" class="role-selection">
+                <button onclick="setRole('student')" class="role-btn active" id="btnStudent">Student</button>
+                <button onclick="setRole('teacher')" class="role-btn" id="btnTeacher">Teacher</button>
+            </div>
+
+            <form id="authForm">
+                <input type="text" id="userName" placeholder="Full Name" required>
+
+                <div id="studentExtra">
+                    <input type="text" id="stdRoll" placeholder="Roll Number">
+                    <input type="text" id="stdFaculty" placeholder="Faculty">
+                </div>
+
+                <div id="teacherExtra" style="display:none;">
+                    <input type="text" id="tcrDept" placeholder="Department">
+                </div>
+
+                <input type="password" id="userPass" placeholder="Password" required>
+
+                <button type="submit" id="mainSubmitBtn" class="login-submit-btn">Login</button>
+
+                <p class="toggle-text">
+                    <span id="toggleMsg">New user?</span>
+                    <a href="#" onclick="toggleAuthMode()" id="toggleLink">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- TEACHER CONTROLS (UNCHANGED) -->
+    <div id="teacherControls" class="teacher-controls" style="display:none;">
+        <button id="editLandmarkBtn" class="teacher-btn">
+            <i class="fa-solid fa-pen"></i>
+        </button>
+
+        <button id="studentMenuBtn" class="teacher-btn">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+    </div>
+
+    <!-- STUDENT PANEL (UNCHANGED) -->
+    <div id="studentPanel" class="student-panel" style="display:none;">
+        <h3>Student Management</h3>
+
+        <div class="student-actions">
+            <button>Add Student</button>
+            <button>Remove Student</button>
+            <button>Block Student</button>
+        </div>
+
+        <div class="student-list">
+            <p class="empty-text">No student data yet</p>
+        </div>
+    </div>
+
+    <!-- MAP UI (UNCHANGED) -->
+    <div class="top-bar">
+        <div class="search-container">
+            <i class="fa-solid fa-bars menu-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search DEI Campus..." />
+            <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div id="searchResults"></div>
+        </div>
+
+        <div class="category-chips">
+            <button class="chip" onclick="filterCategory('Gate')"><i class="fa-solid fa-door-open"></i> Gates</button>
+            <button class="chip" onclick="filterCategory('Lab')"><i class="fa-solid fa-flask"></i> Labs</button>
+            <button class="chip" onclick="filterCategory('Toilet')"><i class="fa-solid fa-restroom"></i> Toilets</button>
+            <button class="chip" onclick="filterCategory('Workshop')"><i class="fa-solid fa-wrench"></i> Workshops</button>
+            <button class="chip" onclick="filterCategory('Office')"><i class="fa-solid fa-briefcase"></i> Offices</button>
+        </div>
+    </div>
+
+    <button id="locateBtn" class="floating-btn">
+        <i class="fa-solid fa-crosshairs"></i>
+    </button>
+
+    <div id="infoPanel" class="bottom-sheet">
+        <div class="drag-handle"></div>
+        <div class="panel-header">
+            <div>
+                <h2 id="infoTitle">Select a Landmark</h2>
+                <p id="infoType">Category</p>
+            </div>
+            <button id="closePanel" onclick="closePanel()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="panel-body">
+            <p id="infoDesc">Description will appear here.</p>
+            <div class="action-buttons">
+                <button id="navigateBtn" class="primary-btn">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Directions
+                </button>
+                <button class="secondary-btn">
+                    <i class="fa-solid fa-share-nodes"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔧 NEW LANDMARK EDIT MODAL (ONLY ADDITION) -->
+
+    <div id="editModal" class="edit-modal">
+        <div class="edit-box">
+            <h3>Edit Landmark</h3>
+
+            <input type="text" id="editLandmarkInput" placeholder="Landmark name">
+
+            <div class="edit-actions">
+                <button id="saveLandmarkBtn">Save</button>
+                <button id="deleteLandmarkBtn">Delete</button>
+                <button id="cancelEditBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+    <script src="script.js"></script>
+
+    <div id="customAlert" class="custom-alert"></div>
+
+</body>
+</html>
